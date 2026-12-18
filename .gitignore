@@ -1,0 +1,15 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
