@@ -40,7 +40,13 @@ export async function syncSchema({ force = false } = {}) {
     logger.info('Database schema synced from src/database/schema.sql');
     return true;
   } catch (err) {
-    logger.error(`Database schema sync failed: ${err.message}`);
+    if (err.code === 'ENETUNREACH') {
+      logger.warn(
+        'Direct DB schema sync skipped (IPv6 unreachable from host). Use Supabase Session Pooler URL in DATABASE_URL to enable IPv4 sync.'
+      );
+    } else {
+      logger.error(`Database schema sync failed: ${err.message}`);
+    }
     return false;
   } finally {
     isSyncing = false;
