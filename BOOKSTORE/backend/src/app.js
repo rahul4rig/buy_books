@@ -29,7 +29,17 @@ const app = express();
 app.use(helmet());
 app.use(
   cors({
-    origin: env.ALLOWED_ORIGINS,
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (
+        env.ALLOWED_ORIGINS.includes(normalized) ||
+        /^https:\/\/buybooks-frontend[a-z0-9-]*\.vercel\.app$/i.test(normalized)
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );

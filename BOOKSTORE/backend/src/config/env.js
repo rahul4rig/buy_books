@@ -5,7 +5,7 @@ dotenv.config();
 const parseOrigins = (value, fallback) =>
   (value || fallback)
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
 const normalizeSupabaseUrl = (raw) => {
